@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Верховный Суд СССР — Supreme Court of the USSR</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #132040;
+    --navy3: #1a2d52;
+    --gold: #c9a84c;
+    --gold2: #e8c96a;
+    --gold3: #f5e0a0;
+    --red: #8b1a1a;
+    --red2: #b22222;
+    --cream: #f5f0e8;
+    --cream2: #ede5d0;
+    --white: #ffffff;
+    --gray: #8a8a8a;
+    --text: #1a1a1a;
+    --success: #2d6a2d;
+    --warn: #7a5a00;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Source Sans 3',sans-serif; background:var(--navy); color:var(--cream); min-height:100vh; }
+  
+  /* ===== LOGIN SCREEN ===== */
+  #login-screen {
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background: linear-gradient(160deg, #070f1e 0%, #0a1628 40%, #0f1f3d 100%);
+    position:relative; overflow:hidden;
+  }
+  #login-screen::before {
+    content:''; position:absolute; inset:0;
+    background: repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(201,168,76,0.03) 80px,rgba(201,168,76,0.03) 81px),
+                repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(201,168,76,0.03) 80px,rgba(201,168,76,0.03) 81px);
+  }
+  .login-box {
+    background: rgba(10,22,40,0.95);
+    border: 1px solid var(--gold);
+    border-top: 3px solid var(--gold);
+    padding: 3rem 3.5rem;
+    width: 480px;
+    position: relative;
+    z-index:2;
+  }
+  .login-box::before {
+    content:''; position:absolute; top:-1px; left:20%; right:20%; height:3px;
+    background: var(--gold2);
+  }
+  .emblem {
+    text-align:center; margin-bottom:2rem;
+  }
+  .emblem-svg { width:90px; height:90px; margin:0 auto 1rem; display:block; }
+  .emblem h1 {
+    font-family:'Playfair Display',serif; font-size:0.75rem; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--gold); line-height:1.8;
+  }
+  .emblem h2 {
+    font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; color:var(--cream);
+    line-height:1.3; margin-top:0.25rem;
+  }
+  .divider { height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:1.5rem 0; }
+  .login-title { font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold2); letter-spacing:0.1em; text-align:center; margin-bottom:1.5rem; text-transform:uppercase; }
+  
+  .form-group { margin-bottom:1rem; }
+  .form-group label { display:block; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold2); margin-bottom:0.4rem; }
+  .form-group input {
+    width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.3);
+    color:var(--cream); padding:0.65rem 0.9rem; font-family:'Source Sans 3',sans-serif; font-size:0.95rem;
+    outline:none; transition:border-color 0.2s;
+  }
+  .form-group input:focus { border-color:var(--gold); }
+  .btn-login {
+    width:100%; background:var(--gold); color:var(--navy); border:none; padding:0.85rem;
+    font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; letter-spacing:0.1em;
+    text-transform:uppercase; cursor:pointer; transition:background 0.2s; margin-top:0.5rem;
+  }
+  .btn-login:hover { background:var(--gold2); }
+  .login-error { color:#ff6b6b; font-size:0.8rem; text-align:center; margin-top:0.75rem; display:none; }
+  .public-link { text-align:center; margin-top:1rem; }
+  .public-link a { color:var(--gold); font-size:0.8rem; text-decoration:none; letter-spacing:0.05em; }
+  .public-link a:hover { color:var(--gold2); }
+ 
+  /* ===== APP SHELL ===== */
+  #app { display:none; min-height:100vh; flex-direction:column; }
+  
+  /* TOP BAR */
+  .topbar {
+    background:var(--red); padding:0.35rem 2rem; display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .topbar-left { font-size:0.7rem; letter-spacing:0.08em; color:rgba(255,255,255,0.75); }
+  .topbar-right { display:flex; gap:1.5rem; align-items:center; }
+  .topbar-right span { font-size:0.7rem; color:rgba(255,255,255,0.75); }
+  .topbar-right .user-badge {
+    background:rgba(255,255,255,0.15); padding:0.2rem 0.75rem; font-size:0.7rem;
+    letter-spacing:0.05em; color:var(--white); border:1px solid rgba(255,255,255,0.2);
+  }
+  
+  /* HEADER */
+  .header {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+    border-bottom:2px solid var(--gold);
+    padding:1.5rem 2rem; display:flex; align-items:center; justify-content:space-between;
+  }
+  .header-brand { display:flex; align-items:center; gap:1.5rem; }
+  .header-emblem { width:65px; height:65px; }
+  .header-text h1 { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:900; color:var(--gold2); letter-spacing:0.05em; }
+  .header-text p { font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-top:0.15rem; }
+  .header-text .subtitle { font-size:0.65rem; color:rgba(201,168,76,0.6); letter-spacing:0.1em; margin-top:0.1rem; }
+  .user-panel { text-align:right; }
+  .user-panel .welcome { font-size:0.75rem; color:var(--gray); letter-spacing:0.05em; }
+  .user-panel .username { font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold2); }
+  .user-panel .role-badge {
+    display:inline-block; background:rgba(201,168,76,0.15); border:1px solid rgba(201,168,76,0.4);
+    color:var(--gold); font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase;
+    padding:0.15rem 0.6rem; margin-top:0.25rem;
+  }
+  .btn-logout {
+    background:transparent; border:1px solid rgba(201,168,76,0.3); color:var(--gold);
+    padding:0.3rem 0.85rem; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
+    cursor:pointer; margin-top:0.5rem; transition:all 0.2s; display:block; margin-left:auto;
+  }
+  .btn-logout:hover { background:rgba(201,168,76,0.1); border-color:var(--gold); }
+  
+  /* NAV */
+  .navbar {
+    background:var(--navy2); border-bottom:1px solid rgba(201,168,76,0.2);
+    display:flex; align-items:center; padding:0 2rem;
+  }
+  .nav-item {
+    padding:0.9rem 1.1rem; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:rgba(245,240,232,0.65); cursor:pointer; transition:all 0.2s; border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  .nav-item:hover { color:var(--gold2); }
+  .nav-item.active { color:var(--gold); border-bottom-color:var(--gold); }
+  
+  /* CONTENT */
+  .content { flex:1; padding:2rem; background: linear-gradient(180deg, #0d1a30 0%, #080f1e 100%); }
+  
+  /* PAGE TITLES */
+  .page-title { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold2); margin-bottom:0.25rem; }
+  .page-subtitle { font-size:0.8rem; color:var(--gray); letter-spacing:0.05em; margin-bottom:2rem; border-bottom:1px solid rgba(201,168,76,0.15); padding-bottom:1rem; }
+  
+  /* CARDS */
+  .card {
+    background:rgba(255,255,255,0.03); border:1px solid rgba(201,168,76,0.15);
+    border-top:2px solid var(--gold); padding:1.5rem; margin-bottom:1.5rem;
+  }
+  .card-title { font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); margin-bottom:1rem; letter-spacing:0.05em; }
+  
+  /* GRID */
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+  .grid-4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:1rem; }
+  
+  /* STAT CARDS */
+  .stat-card {
+    background:rgba(201,168,76,0.07); border:1px solid rgba(201,168,76,0.2);
+    padding:1.25rem; text-align:center;
+  }
+  .stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--gold2); }
+  .stat-label { font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray); margin-top:0.25rem; }
+  
+  /* TABLES */
+  .data-table { width:100%; border-collapse:collapse; }
+  .data-table th {
+    background:rgba(201,168,76,0.1); color:var(--gold); font-size:0.7rem; letter-spacing:0.12em;
+    text-transform:uppercase; padding:0.75rem 1rem; text-align:left; border-bottom:1px solid rgba(201,168,76,0.2);
+    font-family:'Source Sans 3',sans-serif; font-weight:600;
+  }
+  .data-table td { padding:0.75rem 1rem; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.88rem; vertical-align:middle; }
+  .data-table tr:hover td { background:rgba(201,168,76,0.04); }
+  
+  /* STATUS BADGES */
+  .status { display:inline-block; padding:0.2rem 0.7rem; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; }
+  .status-pending { background:rgba(122,90,0,0.3); color:#e8c96a; border:1px solid rgba(232,201,106,0.3); }
+  .status-active { background:rgba(45,106,45,0.3); color:#6dbe6d; border:1px solid rgba(109,190,109,0.3); }
+  .status-closed { background:rgba(100,100,100,0.2); color:#999; border:1px solid rgba(150,150,150,0.2); }
+  .status-verdict { background:rgba(139,26,26,0.3); color:#ff9090; border:1px solid rgba(255,144,144,0.3); }
+  .status-assigned { background:rgba(30,80,140,0.3); color:#7ab3e8; border:1px solid rgba(122,179,232,0.3); }
+  
+  /* FORMS */
+  .form-row { margin-bottom:1.25rem; }
+  .form-row label { display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold2); margin-bottom:0.4rem; }
+  .form-row input, .form-row select, .form-row textarea {
+    width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.25);
+    color:var(--cream); padding:0.65rem 0.9rem; font-family:'Source Sans 3',sans-serif; font-size:0.9rem;
+    outline:none; transition:border-color 0.2s;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color:var(--gold); }
+  .form-row select option { background:var(--navy2); color:var(--cream); }
+  .form-row textarea { min-height:90px; resize:vertical; }
+  
+  /* BUTTONS */
+  .btn { padding:0.65rem 1.5rem; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border:none; font-family:'Source Sans 3',sans-serif; font-weight:600; transition:all 0.2s; }
+  .btn-primary { background:var(--gold); color:var(--navy); }
+  .btn-primary:hover { background:var(--gold2); }
+  .btn-danger { background:var(--red2); color:var(--white); }
+  .btn-danger:hover { background:#cc0000; }
+  .btn-outline { background:transparent; border:1px solid var(--gold); color:var(--gold); }
+  .btn-outline:hover { background:rgba(201,168,76,0.1); }
+  .btn-sm { padding:0.35rem 0.85rem; font-size:0.7rem; }
+  
+  /* ALERT BOXES */
+  .alert { padding:1rem 1.25rem; margin-bottom:1rem; border-left:3px solid; font-size:0.88rem; }
+  .alert-success { background:rgba(45,106,45,0.15); border-color:#4caf50; color:#a5d6a7; }
+  .alert-warn { background:rgba(122,90,0,0.15); border-color:var(--gold); color:var(--gold3); }
+  .alert-danger { background:rgba(139,26,26,0.2); border-color:var(--red2); color:#ff9090; }
+  .alert-info { background:rgba(30,80,140,0.15); border-color:#5b9bd5; color:#a8cff0; }
+  
+  /* QUICK ACCESS */
+  .quick-btn {
+    background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.25);
+    padding:1.5rem 1rem; text-align:center; cursor:pointer; transition:all 0.2s;
+  }
+  .quick-btn:hover { background:rgba(201,168,76,0.15); border-color:var(--gold); }
+  .quick-btn .qicon { font-size:2rem; margin-bottom:0.75rem; }
+  .quick-btn .qlabel { font-family:'Playfair Display',serif; font-size:0.85rem; color:var(--gold2); }
+  .quick-btn .qdesc { font-size:0.72rem; color:var(--gray); margin-top:0.25rem; }
+  
+  /* SEARCH BAR */
+  .search-wrap { display:flex; gap:0; margin-bottom:1.5rem; }
+  .search-wrap input {
+    flex:1; background:rgba(255,255,255,0.05); border:1px solid rgba(201,168,76,0.3);
+    border-right:none; color:var(--cream); padding:0.75rem 1rem; font-size:0.9rem; outline:none;
+    font-family:'Source Sans 3',sans-serif;
+  }
+  .search-wrap select {
+    background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); border-right:none;
+    color:var(--gold); padding:0.75rem; font-size:0.8rem; outline:none; cursor:pointer;
+  }
+  .search-wrap select option { background:var(--navy2); }
+  .search-wrap button {
+    background:var(--gold); border:none; color:var(--navy); padding:0.75rem 1.5rem;
+    font-weight:700; letter-spacing:0.05em; cursor:pointer; font-size:0.85rem; transition:background 0.2s;
+  }
+  .search-wrap button:hover { background:var(--gold2); }
+  
+  /* NOTICES */
+  .notice-item { padding:0.85rem 1rem; border-bottom:1px solid rgba(255,255,255,0.05); display:flex; gap:1rem; align-items:flex-start; }
+  .notice-date { font-size:0.7rem; color:var(--gold); letter-spacing:0.05em; white-space:nowrap; min-width:75px; margin-top:0.1rem; }
+  .notice-text { font-size:0.85rem; color:var(--cream2); line-height:1.5; }
+  .notice-badge { font-size:0.65rem; background:rgba(139,26,26,0.4); color:#ff9090; padding:0.1rem 0.5rem; border:1px solid rgba(255,144,144,0.2); margin-left:0.5rem; }
+  
+  /* VERDICT BOX */
+  .verdict-box { background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.2); padding:1.25rem; margin-top:1rem; }
+  .verdict-box h4 { font-family:'Playfair Display',serif; color:var(--gold); margin-bottom:0.5rem; }
+  .verdict-box p { font-size:0.88rem; color:var(--cream2); line-height:1.7; }
+  
+  /* TIMELINE */
+  .timeline { padding-left:1.5rem; border-left:2px solid rgba(201,168,76,0.2); }
+  .tl-item { position:relative; padding-bottom:1.25rem; padding-left:1rem; }
+  .tl-item::before { content:''; position:absolute; left:-1.6rem; top:0.3rem; width:0.75rem; height:0.75rem; background:var(--gold); border-radius:50%; }
+  .tl-date { font-size:0.7rem; color:var(--gold); letter-spacing:0.05em; }
+  .tl-text { font-size:0.85rem; color:var(--cream2); margin-top:0.15rem; }
+  
+  /* MODAL */
+  .modal-overlay {
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1000;
+    align-items:center; justify-content:center;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal {
+    background:var(--navy2); border:1px solid var(--gold); border-top:3px solid var(--gold);
+    width:600px; max-width:95vw; max-height:90vh; overflow-y:auto; padding:2rem;
+  }
+  .modal-title { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold2); margin-bottom:1.5rem; }
+  .modal-close { float:right; background:none; border:none; color:var(--gray); cursor:pointer; font-size:1.2rem; margin-top:-0.2rem; }
+  
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width:5px; height:5px; }
+  ::-webkit-scrollbar-track { background:var(--navy); }
+  ::-webkit-scrollbar-thumb { background:rgba(201,168,76,0.3); }
+  
+  /* PUBLIC vs INTERNAL indicator */
+  .portal-tag {
+    display:inline-block; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase;
+    padding:0.15rem 0.65rem; margin-left:0.75rem; vertical-align:middle;
+    background:rgba(139,26,26,0.3); color:#ff9090; border:1px solid rgba(255,144,144,0.25);
+  }
+  
+  /* FOOTER */
+  footer {
+    background:var(--navy); border-top:2px solid rgba(201,168,76,0.2); padding:2rem;
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:2rem;
+  }
+  footer h4 { font-family:'Playfair Display',serif; font-size:0.85rem; color:var(--gold); margin-bottom:0.75rem; letter-spacing:0.05em; }
+  footer p, footer a { font-size:0.75rem; color:var(--gray); line-height:1.8; text-decoration:none; display:block; }
+  footer a:hover { color:var(--gold); }
+  .footer-bottom { grid-column:1/-1; border-top:1px solid rgba(201,168,76,0.1); padding-top:1rem; font-size:0.7rem; color:rgba(138,138,138,0.6); text-align:center; }
+  
+  /* RESPONSIVE helpers */
+  .text-gold { color:var(--gold); }
+  .text-muted { color:var(--gray); font-size:0.82rem; }
+  .mt1 { margin-top:1rem; } .mb1 { margin-bottom:1rem; }
+  .flex { display:flex; } .gap1 { gap:1rem; } .items-center { align-items:center; }
+  .flex-between { display:flex; justify-content:space-between; align-items:center; }
+  .hidden { display:none; }
+ 
+  /* SEARCH RESULTS */
+  .result-card { background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.15); padding:1rem 1.25rem; margin-bottom:0.75rem; }
+  .result-card h4 { font-family:'Playfair Display',serif; color:var(--gold2); font-size:0.95rem; margin-bottom:0.4rem; }
+  .result-card .meta { font-size:0.78rem; color:var(--gray); }
+  .result-card .meta span { margin-right:1rem; }
+  
+  /* CASE DETAIL */
+  .case-detail-grid { display:grid; grid-template-columns:2fr 1fr; gap:1.5rem; }
+  
+  /* TABS */
+  .tabs { display:flex; border-bottom:1px solid rgba(201,168,76,0.2); margin-bottom:1.5rem; }
+  .tab { padding:0.65rem 1.25rem; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+  
+  /* SCROLLING NOTICE TICKER */
+  .ticker-wrap { background:rgba(139,26,26,0.3); border-bottom:1px solid rgba(255,144,144,0.2); padding:0.4rem 2rem; overflow:hidden; }
+  .ticker { display:flex; gap:4rem; animation:ticker 35s linear infinite; white-space:nowrap; }
+  .ticker span { font-size:0.75rem; color:rgba(255,240,240,0.8); letter-spacing:0.03em; }
+  .ticker .label { color:#ff9090; font-weight:600; margin-right:0.5rem; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  
+  @media(max-width:768px) {
+    .grid-2,.grid-3,.grid-4,.case-detail-grid,.footer { grid-template-columns:1fr; }
+    .cred-cards { grid-template-columns:1fr; }
+    .login-box { width:95vw; padding:2rem 1.5rem; }
+    .content { padding:1rem; }
+    .header { flex-direction:column; text-align:center; gap:1rem; }
+    .user-panel { text-align:center; }
+    .navbar { overflow-x:auto; }
+    footer { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ===== SVG EMBLEM (reusable) ===== -->
+<svg id="emblem-tpl" style="display:none">
+  <symbol id="ussr-emblem" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#c9a84c" stroke-width="0.5"/>
+    <!-- Globe lines -->
+    <ellipse cx="50" cy="50" rx="28" ry="28" fill="none" stroke="#c9a84c" stroke-width="0.75"/>
+    <line x1="22" y1="50" x2="78" y2="50" stroke="#c9a84c" stroke-width="0.5"/>
+    <line x1="50" y1="22" x2="50" y2="78" stroke="#c9a84c" stroke-width="0.5"/>
+    <ellipse cx="50" cy="50" rx="14" ry="28" fill="none" stroke="#c9a84c" stroke-width="0.5"/>
+    <ellipse cx="50" cy="50" rx="28" ry="14" fill="none" stroke="#c9a84c" stroke-width="0.5"/>
+    <!-- Star -->
+    <polygon points="50,28 52.4,35.3 60,35.3 53.8,39.7 56.2,47 50,42.6 43.8,47 46.2,39.7 40,35.3 47.6,35.3" fill="#c9a84c"/>
+    <!-- Wheat stalks -->
+    <path d="M28,70 Q24,60 26,50 Q28,58 30,67Z" fill="#c9a84c" opacity="0.8"/>
+    <path d="M72,70 Q76,60 74,50 Q72,58 70,67Z" fill="#c9a84c" opacity="0.8"/>
+    <path d="M32,73 Q26,65 30,55" stroke="#c9a84c" stroke-width="0.75" fill="none"/>
+    <path d="M68,73 Q74,65 70,55" stroke="#c9a84c" stroke-width="0.75" fill="none"/>
+    <!-- Ribbon -->
+    <path d="M32,76 Q50,80 68,76" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+    <!-- Hammer & Sickle simplified -->
+    <text x="50" y="58" text-anchor="middle" font-size="10" fill="#c9a84c" font-family="serif">☭</text>
+  </symbol>
+</svg>
+ 
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="emblem">
+      <svg class="emblem-svg"><use href="#ussr-emblem"/></svg>
+      <h1>Союз Советских Социалистических Республик</h1>
+      <h2>Supreme Court of the USSR</h2>
+      <p style="font-size:0.7rem;color:var(--gold);letter-spacing:0.15em;margin-top:0.25rem;">ВЕРХОВНЫЙ СУД СССР</p>
+    </div>
+    <div class="divider"></div>
+    <p class="login-title">Secure Judicial Portal Access</p>
+    
+    
+    <div class="form-group">
+      <label>User ID</label>
+      <input type="text" id="login-id" placeholder="Enter your user ID">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pw" placeholder="Enter your password">
+    </div>
+    <button class="btn-login" onclick="doLogin()">Authorize Access — Войти</button>
+    <div class="login-error" id="login-error">⚠ Invalid credentials. Access denied.</div>
+    <div style="margin-top:1rem;text-align:center">
+      <a href="#" onclick="showRegisterScreen()" style="color:var(--gold);font-size:0.8rem;text-decoration:none;letter-spacing:0.05em">New citizen? Register an account →</a>
+    </div>
+    <div style="margin-top:0.5rem;text-align:center;font-size:0.72rem;color:var(--gray)">Internal staff: contact the Chancellery for credentials.</div>
+    
+    
+  </div>
+</div>
+ 
+ 
+<!-- ===== REGISTER SCREEN ===== -->
+<div id="register-screen" style="display:none;min-height:100vh;align-items:center;justify-content:center;background:linear-gradient(160deg,#070f1e 0%,#0a1628 40%,#0f1f3d 100%);position:relative;overflow:hidden">
+  <div class="login-box" style="width:520px">
+    <div class="emblem">
+      <svg class="emblem-svg"><use href="#ussr-emblem"/></svg>
+      <h2>Citizen Registration</h2>
+      <p style="font-size:0.7rem;color:var(--gold);letter-spacing:0.15em;margin-top:0.25rem;">РЕГИСТРАЦИЯ ГРАЖДАНИНА</p>
+    </div>
+    <div class="divider"></div>
+    <div class="alert alert-warn" style="margin-bottom:1.25rem;font-size:0.8rem">
+      ⚠ Your account will be <strong>pending approval</strong> until a judge verifies your identity. You will not be able to log in until approved.
+    </div>
+    <div class="form-group">
+      <label>Full Legal Name</label>
+      <input type="text" id="reg-name" placeholder="As it appears on your Soviet identity document">
+    </div>
+    <div class="form-group">
+      <label>Choose a User ID</label>
+      <input type="text" id="reg-id" placeholder="e.g. ct003 — must be unique">
+    </div>
+    <div class="form-group">
+      <label>Choose a Password</label>
+      <input type="password" id="reg-pw" placeholder="Create a secure password">
+    </div>
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input type="password" id="reg-pw2" placeholder="Repeat your password">
+    </div>
+    <div class="form-group">
+      <label>Reason for Registering</label>
+      <textarea id="reg-reason" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.25);color:var(--cream);padding:0.65rem 0.9rem;width:100%;font-family:sans-serif;font-size:0.9rem;outline:none;min-height:70px" placeholder="Brief statement of your intent to use this portal..."></textarea>
+    </div>
+    <button class="btn-login" onclick="submitRegistration()">Submit Registration — Подать заявку</button>
+    <div id="reg-error" class="login-error"></div>
+    <div id="reg-success" style="display:none;margin-top:1rem;padding:0.85rem;background:rgba(45,106,45,0.2);border:1px solid #4caf50;color:#a5d6a7;font-size:0.82rem;line-height:1.6"></div>
+    <div style="margin-top:1rem;text-align:center">
+      <a href="#" onclick="showLoginScreen()" style="color:var(--gold);font-size:0.8rem;text-decoration:none">← Back to Login</a>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== MAIN APP ===== -->
+<div id="app">
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-left">🔒 Secure Connection — Верховный Суд СССР — Established 1922</div>
+    <div class="topbar-right">
+      <span id="current-date"></span>
+      <span class="user-badge" id="topbar-user">Guest</span>
+    </div>
+  </div>
+  
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="news-ticker">
+      <span><span class="label">NOTICE:</span> Court in session — All parties required to maintain order</span>
+      <span><span class="label">URGENT:</span> Filing deadline for Case #USSR-1953-007 extended by 7 days</span>
+      <span><span class="label">JUDGMENT:</span> Verdict issued in Case #USSR-1953-004 — See Judgments section</span>
+      <span><span class="label">NOTICE:</span> New case numbering system effective 1 January 1954</span>
+      <span><span class="label">NOTICE:</span> Court in session — All parties required to maintain order</span>
+      <span><span class="label">URGENT:</span> Filing deadline for Case #USSR-1953-007 extended by 7 days</span>
+      <span><span class="label">JUDGMENT:</span> Verdict issued in Case #USSR-1953-004 — See Judgments section</span>
+      <span><span class="label">NOTICE:</span> New case numbering system effective 1 January 1954</span>
+    </div>
+  </div>
+  
+  <!-- Header -->
+  <div class="header">
+    <div class="header-brand">
+      <svg class="header-emblem"><use href="#ussr-emblem"/></svg>
+      <div class="header-text">
+        <h1>Supreme Court of the USSR</h1>
+        <p>Верховный Суд Союза Советских Социалистических Республик</p>
+        <p class="subtitle">Moscow, Russian Soviet Federative Socialist Republic</p>
+      </div>
+    </div>
+    <div class="user-panel">
+      <div class="welcome">Authenticated Officer</div>
+      <div class="username" id="header-username">—</div>
+      <div class="role-badge" id="header-role">—</div>
+      <button class="btn-logout" onclick="doLogout()">← Выйти / Logout</button>
+    </div>
+  </div>
+  
+  <!-- Nav -->
+  <div class="navbar" id="main-nav">
+    <div class="nav-item active" onclick="showPage('home',this)">Home</div>
+    <div class="nav-item" onclick="showPage('search',this)">Case Search</div>
+    <div class="nav-item" id="nav-file" onclick="showPage('file',this)">File a Case</div>
+    <div class="nav-item" onclick="showPage('judgments',this)">Judgments</div>
+    <div class="nav-item" onclick="showPage('notices',this)">Court Notices</div>
+    <div class="nav-item" onclick="showPage('judges',this)">Judges Directory</div>
+    <div class="nav-item" id="nav-cj" onclick="showPage('cj-panel',this)" style="display:none">⚙ CJ Panel</div>
+    <div class="nav-item" id="nav-judge" onclick="showPage('judge-panel',this)" style="display:none">⚖ My Cases</div>
+    <div class="nav-item" id="nav-citizen" onclick="showPage('citizen-panel',this)" style="display:none">📋 My Cases</div>
+    <div class="nav-item" onclick="showPage('about',this)">About</div>
+    <div class="nav-item" onclick="showPage('contact',this)">Contact</div>
+  </div>
+  
+  <!-- Content area -->
+  <div class="content" id="content-area"><!-- filled by JS --></div>
+  
+  <!-- Footer -->
+  <footer>
+    <div>
+      <h4>Supreme Court of the USSR</h4>
+      <p>Верховный Суд СССР</p>
+      <p>Established: 1 February 1923</p>
+      <p>Chief Justice: Comrade Nikolai Volkov</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="#">15 Ilyinka Street, Moscow</a>
+      <a href="#">+7 (095) 000-0001</a>
+      <a href="#">chancellery@verkhovnysuд.ussr</a>
+      <a href="#">Public Reception: Mon–Fri, 09:00–17:00</a>
+    </div>
+    <div>
+      <h4>Legal Disclaimer</h4>
+      <p>This portal is an official system of the Judicial Branch of the Union of Soviet Socialist Republics. Unauthorized access is prohibited under Decree No. 45-C of the Presidium of the Supreme Soviet.</p>
+    </div>
+    <div class="footer-bottom">
+      © 1953 Верховный Суд СССР · All information on this portal is classified STATE PROPERTY · Misuse will be prosecuted
+    </div>
+  </footer>
+</div>
+ 
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="flex-between" style="margin-bottom:1.5rem">
+      <h3 class="modal-title" id="modal-title">Modal</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+ 
+<script>
+// ===== DATA STORE =====
+const USERS = {
+  'cj001': { pw:'chief@1922', name:'Nikolai Volkov', role:'chief_justice', title:'Chief Justice of the Supreme Court' },
+  'jg001': { pw:'judge@1922', name:'Irina Sorokina', role:'judge', title:'Associate Justice', specialization:'Civil & Property Law' },
+  'jg002': { pw:'judge@1922', name:'Pavel Kuznetsov', role:'judge', title:'Associate Justice', specialization:'Criminal Law' },
+  'jg003': { pw:'judge@1922', name:'Elena Morozova', role:'judge', title:'Associate Justice', specialization:'Administrative Law' },
+  'ct001': { pw:'citizen@1922', name:'Alexei Petrov', role:'citizen', title:'Citizen of the USSR' },
+  'ct002': { pw:'citizen@1922', name:'Maria Ivanova', role:'citizen', title:'Citizen of the USSR' },
+};
+ 
+let state = {
+  user: null,
+  userId: null,
+  cases: [
+    { id:'USSR-1953-001', title:'Petrov v. State Housing Committee', type:'Civil', plaintiff:'Alexei Petrov', defendant:'State Housing Committee of Moscow', filedBy:'ct001', filedDate:'1953-03-12', status:'verdict', assignedTo:'jg001', caseNum:'USSR-1953-001', description:'Dispute over unlawful eviction from communal apartment №14, Block 7, Leninsky District.', verdict:'The court finds in favor of the plaintiff. The State Housing Committee is ordered to reinstate the tenancy of Comrade Alexei Petrov within 30 days. Costs awarded to plaintiff.', verdictDate:'1953-08-15', verdictBy:'jg001', timeline:[{date:'1953-03-12',event:'Case filed by citizen'},{date:'1953-03-20',event:'Case assigned to Justice Sorokina by Chief Justice'},{date:'1953-04-10',event:'First hearing conducted'},{date:'1953-05-02',event:'Evidence review period opened'},{date:'1953-08-15',event:'Verdict issued by Justice Sorokina'}] },
+    { id:'USSR-1953-002', title:'Ivanova v. Factory No. 7', type:'Labour', plaintiff:'Maria Ivanova', defendant:'State Factory No. 7, Tula', filedBy:'ct002', filedDate:'1953-04-05', status:'active', assignedTo:'jg002', caseNum:'USSR-1953-002', description:'Wrongful dismissal claim. Claimant alleges dismissal without cause in violation of Soviet Labour Code Article 23.', verdict:null, verdictDate:null, verdictBy:null, timeline:[{date:'1953-04-05',event:'Case filed by citizen'},{date:'1953-04-18',event:'Assigned to Justice Kuznetsov'},{date:'1953-06-01',event:'Hearing scheduled'}] },
+    { id:'USSR-1953-003', title:'State v. Korolev', type:'Criminal', plaintiff:'State Prosecutor', defendant:'Dmitri Korolev', filedBy:'ct001', filedDate:'1953-05-18', status:'pending', assignedTo:null, caseNum:'USSR-1953-003', description:'Charges of economic sabotage at Sverdlovsk industrial plant under Article 58.', verdict:null, verdictDate:null, verdictBy:null, timeline:[{date:'1953-05-18',event:'Case filed and registered'},{date:'1953-05-18',event:'Awaiting Chief Justice assignment'}] },
+    { id:'USSR-1953-004', title:'Smirnov v. Agricultural Collective', type:'Civil', plaintiff:'Viktor Smirnov', defendant:'Collective Farm Zarya', filedBy:'ct001', filedDate:'1953-02-01', status:'closed', assignedTo:'jg003', caseNum:'USSR-1953-004', description:'Land use rights dispute following collectivization order.', verdict:'Case dismissed. Plaintiff has no legal standing under current collectivization statutes. The land in question was lawfully incorporated under Decree 1952-8.', verdictDate:'1953-07-20', verdictBy:'jg003', timeline:[{date:'1953-02-01',event:'Case filed'},{date:'1953-02-15',event:'Assigned to Justice Morozova'},{date:'1953-07-20',event:'Case dismissed by Justice Morozova'}] },
+    { id:'USSR-1953-005', title:'Petrov v. Utility Board', type:'Administrative', plaintiff:'Alexei Petrov', defendant:'Moscow City Utility Board', filedBy:'ct001', filedDate:'1953-09-01', status:'pending', assignedTo:null, caseNum:'USSR-1953-005', description:'Appeal against unlawful utility surcharge applied without prior notice.', verdict:null, verdictDate:null, verdictBy:null, timeline:[{date:'1953-09-01',event:'Case filed and registered'},{date:'1953-09-01',event:'Awaiting assignment'}] },
+  ],
+  notices: [
+    { date:'1953-10-01', text:'Court session suspended on 7 October 1953 in observance of the Anniversary of the Revolution.', urgent:true },
+    { date:'1953-09-25', text:'All legal practitioners must renew their court registry credentials by 1 November 1953.' },
+    { date:'1953-09-15', text:'New Procedural Rules (Order 1953/44) are now in effect for all criminal proceedings.' },
+    { date:'1953-09-01', text:'Filing hours extended to 19:00 on Tuesdays and Thursdays until further notice.' },
+    { date:'1953-08-20', text:'Annual report of the Supreme Court of the USSR for 1952–53 has been published.' },
+  ],
+  nextCaseNum: 6,
+  pendingCitizens: [],
+};
+ 
+let currentPage = 'home';
+ 
+ 
+ 
+// ===== SCREEN SWITCHES =====
+function showRegisterScreen() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('register-screen').style.display = 'flex';
+}
+function showLoginScreen() {
+  document.getElementById('register-screen').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('reg-error').style.display = 'none';
+  document.getElementById('reg-success').style.display = 'none';
+  ['reg-name','reg-id','reg-pw','reg-pw2','reg-reason'].forEach(i => { const el=document.getElementById(i); if(el) el.value=''; });
+}
+ 
+function submitRegistration() {
+  const name = document.getElementById('reg-name').value.trim();
+  const id   = document.getElementById('reg-id').value.trim();
+  const pw   = document.getElementById('reg-pw').value.trim();
+  const pw2  = document.getElementById('reg-pw2').value.trim();
+  const reason = document.getElementById('reg-reason').value.trim();
+  const errEl = document.getElementById('reg-error');
+  errEl.style.display = 'none';
+ 
+  if (!name || !id || !pw || !pw2) { errEl.textContent = '⚠ Please fill in all required fields.'; errEl.style.display='block'; return; }
+  if (pw !== pw2) { errEl.textContent = '⚠ Passwords do not match.'; errEl.style.display='block'; return; }
+  if (USERS[id] || state.pendingCitizens.find(c=>c.id===id)) { errEl.textContent = '⚠ That User ID is already taken. Please choose another.'; errEl.style.display='block'; return; }
+  if (pw.length < 6) { errEl.textContent = '⚠ Password must be at least 6 characters.'; errEl.style.display='block'; return; }
+ 
+  state.pendingCitizens.push({ id, pw, name, reason, submittedOn:'1953-10-01', approvedBy:null });
+  const s = document.getElementById('reg-success');
+  s.style.display = 'block';
+  s.innerHTML = `✔ Registration submitted successfully, Comrade <strong>${name}</strong>.<br>Your User ID is <strong>${id}</strong>. A judge will review and approve your account. You will be able to log in once approved.`;
+  ['reg-name','reg-id','reg-pw','reg-pw2','reg-reason'].forEach(i => { const el=document.getElementById(i); if(el) el.value=''; });
+}
+ 
+function doLogin() {
+  const id = document.getElementById('login-id').value.trim();
+  const pw = document.getElementById('login-pw').value.trim();
+  // Check if citizen is pending approval
+  const pending = state.pendingCitizens.find(c=>c.id===id && c.pw===pw);
+  if (pending && !pending.approvedBy) {
+    document.getElementById('login-error').textContent = '⚠ Your account is awaiting approval by a judge. Please check back later.';
+    document.getElementById('login-error').style.display='block'; return;
+  }
+  // Promote approved pending citizen into USERS if not yet there
+  if (pending && pending.approvedBy && !USERS[id]) {
+    USERS[id] = { pw: pending.pw, name: pending.name, role:'citizen', title:'Citizen of the USSR' };
+  }
+  const u = USERS[id];
+  if (!u || u.pw !== pw) {
+    document.getElementById('login-error').textContent = '⚠ Invalid credentials. Access denied.';
+    document.getElementById('login-error').style.display='block'; return;
+  }
+  state.user = u; state.userId = id;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('app').style.flexDirection='column';
+  document.getElementById('header-username').textContent = u.name;
+  document.getElementById('header-role').textContent = u.title;
+  document.getElementById('topbar-user').textContent = u.name + ' (' + id + ')';
+  document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+ 
+  // Show role-specific nav items
+  if (u.role === 'chief_justice') document.getElementById('nav-cj').style.display='block';
+  if (u.role === 'judge') document.getElementById('nav-judge').style.display='block';
+  if (u.role === 'citizen') document.getElementById('nav-citizen').style.display='block';
+  
+  showPage('home', document.querySelector('.nav-item'));
+}
+ 
+function doLogout() {
+  state.user = null; state.userId = null;
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('login-error').style.display='none';
+  document.getElementById('nav-cj').style.display='none';
+  document.getElementById('nav-judge').style.display='none';
+  document.getElementById('nav-citizen').style.display='none';
+ 
+}
+ 
+// ===== NAVIGATION =====
+function showPage(page, el) {
+  currentPage = page;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const ca = document.getElementById('content-area');
+  ca.innerHTML = '';
+  const pages = { home:renderHome, search:renderSearch, file:renderFile, judgments:renderJudgments,
+    notices:renderNotices, judges:renderJudges, 'cj-panel':renderCJPanel,
+    'judge-panel':renderJudgePanel, 'citizen-panel':renderCitizenPanel,
+    about:renderAbout, contact:renderContact };
+  if (pages[page]) ca.innerHTML = pages[page]();
+  bindEvents(page);
+}
+ 
+// ===== STATUS BADGE =====
+function statusBadge(s) {
+  const map = { pending:'status-pending', active:'status-active', closed:'status-closed', verdict:'status-verdict', assigned:'status-assigned' };
+  const labels = { pending:'Pending', active:'Active / In Hearing', closed:'Closed', verdict:'Verdict Issued', assigned:'Assigned' };
+  return `<span class="status ${map[s]||'status-pending'}">${labels[s]||s}</span>`;
+}
+ 
+function judgeName(id) {
+  if (!id) return '<em style="color:var(--gray)">Unassigned</em>';
+  return USERS[id] ? USERS[id].name : id;
+}
+ 
+// ===== HOME =====
+function renderHome() {
+  const total = state.cases.length;
+  const active = state.cases.filter(c=>c.status==='active').length;
+  const pending = state.cases.filter(c=>c.status==='pending').length;
+  const closed = state.cases.filter(c=>c.status==='closed'||c.status==='verdict').length;
+  
+  const recentNotices = state.notices.slice(0,4).map(n=>`
+    <div class="notice-item">
+      <div class="notice-date">${n.date}</div>
+      <div class="notice-text">${n.text}${n.urgent?'<span class="notice-badge">URGENT</span>':''}</div>
+    </div>`).join('');
+  
+  const recentCases = state.cases.slice(-4).reverse().map(c=>`
+    <tr>
+      <td><span style="font-family:'Playfair Display',serif;color:var(--gold2);font-size:0.82rem">${c.caseNum}</span></td>
+      <td>${c.title}</td>
+      <td>${statusBadge(c.status)}</td>
+      <td>${c.filedDate}</td>
+    </tr>`).join('');
+  
+  return `
+  <div style="font-family:'Playfair Display',serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem">
+    Dashboard — ${state.user.name}
+    <span class="portal-tag">${state.user.role === 'citizen' ? 'Public Portal' : 'Internal Judicial System'}</span>
+  </div>
+  
+  <div class="grid-4" style="margin-bottom:2rem">
+    <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">Total Cases</div></div>
+    <div class="stat-card"><div class="stat-num">${active}</div><div class="stat-label">Active Cases</div></div>
+    <div class="stat-card"><div class="stat-num">${pending}</div><div class="stat-label">Awaiting Assignment</div></div>
+    <div class="stat-card"><div class="stat-num">${closed}</div><div class="stat-label">Resolved Cases</div></div>
+  </div>
+  
+  <div class="grid-3" style="margin-bottom:2rem">
+    ${state.user.role === 'citizen' ? `
+    <div class="quick-btn" onclick="showPage('file',document.querySelector('.nav-item'))">
+      <div class="qicon">📝</div>
+      <div class="qlabel">File New Case</div>
+      <div class="qdesc">Submit a legal complaint to the court</div>
+    </div>
+    <div class="quick-btn" onclick="showPage('citizen-panel',document.querySelector('.nav-item'))">
+      <div class="qicon">🔍</div>
+      <div class="qlabel">Case Status</div>
+      <div class="qdesc">Track your submitted cases</div>
+    </div>` : ''}
+    ${state.user.role === 'chief_justice' ? `
+    <div class="quick-btn" onclick="showPage('cj-panel',document.getElementById('nav-cj'))">
+      <div class="qicon">⚙</div>
+      <div class="qlabel">CJ Control Panel</div>
+      <div class="qdesc">Assign cases, manage court, edit portal</div>
+    </div>
+    <div class="quick-btn" onclick="showPage('search',document.querySelector('.nav-item'))">
+      <div class="qicon">📂</div>
+      <div class="qlabel">All Cases</div>
+      <div class="qdesc">Full case registry access</div>
+    </div>` : ''}
+    ${state.user.role === 'judge' ? `
+    <div class="quick-btn" onclick="showPage('judge-panel',document.getElementById('nav-judge'))">
+      <div class="qicon">⚖</div>
+      <div class="qlabel">My Assigned Cases</div>
+      <div class="qdesc">Issue verdicts on assigned cases</div>
+    </div>` : ''}
+    <div class="quick-btn" onclick="showPage('judgments',document.querySelector('.nav-item'))">
+      <div class="qicon">📜</div>
+      <div class="qlabel">Download Judgments</div>
+      <div class="qdesc">Access published court rulings</div>
+    </div>
+    <div class="quick-btn" onclick="showPage('search',document.querySelector('.nav-item'))">
+      <div class="qicon">🔎</div>
+      <div class="qlabel">Search Cases</div>
+      <div class="qdesc">Search by number, name, or date</div>
+    </div>
+  </div>
+  
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">⚠ Latest Court Notices</div>
+      ${recentNotices}
+      <div style="margin-top:1rem"><button class="btn btn-outline btn-sm" onclick="showPage('notices',null)">View All Notices →</button></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 Recent Case Activity</div>
+      <table class="data-table">
+        <thead><tr><th>Case No.</th><th>Title</th><th>Status</th><th>Filed</th></tr></thead>
+        <tbody>${recentCases}</tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">📢 Official Statement of the Court</div>
+    <p style="font-family:'IM Fell English',serif;font-size:1.05rem;color:var(--cream2);line-height:1.9;font-style:italic">
+      "The Supreme Court of the Union of Soviet Socialist Republics stands as the highest judicial authority of the Soviet state, 
+      guardian of socialist legality, and protector of the rights of Soviet citizens. This portal exists to serve the people 
+      of the USSR with transparency, efficiency, and the unwavering principles of Soviet justice."
+    </p>
+    <p style="font-size:0.8rem;color:var(--gold);margin-top:0.75rem">— Chief Justice Nikolai Volkov, Supreme Court of the USSR</p>
+  </div>`;
+}
+ 
+// ===== SEARCH =====
+function renderSearch() {
+  const rows = state.cases.map(c=>`
+    <tr>
+      <td><span style="font-family:'Playfair Display',serif;color:var(--gold2)">${c.caseNum}</span></td>
+      <td>${c.title}</td>
+      <td>${c.type}</td>
+      <td>${c.plaintiff}</td>
+      <td>${c.defendant}</td>
+      <td>${statusBadge(c.status)}</td>
+      <td>${c.filedDate}</td>
+      <td><button class="btn btn-outline btn-sm" onclick="viewCase('${c.id}')">View</button></td>
+    </tr>`).join('');
+  
+  return `
+  <div class="page-title">Case Registry Search</div>
+  <div class="page-subtitle">Search the Supreme Court case registry by number, party name, or filing date</div>
+  
+  <div class="card">
+    <div class="search-wrap">
+      <select id="search-type">
+        <option value="all">All Fields</option>
+        <option value="num">Case Number</option>
+        <option value="party">Party Name</option>
+        <option value="type">Case Type</option>
+      </select>
+      <input type="text" id="search-query" placeholder="Enter search term…" onkeyup="doSearch()">
+      <button onclick="doSearch()">Search Registry</button>
+    </div>
+    <div id="search-results">
+      <table class="data-table" id="cases-table">
+        <thead><tr><th>Case No.</th><th>Title</th><th>Type</th><th>Plaintiff</th><th>Defendant</th><th>Status</th><th>Filed</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+ 
+function doSearch() {
+  const q = document.getElementById('search-query').value.toLowerCase();
+  const t = document.getElementById('search-type').value;
+  const filtered = state.cases.filter(c => {
+    if (!q) return true;
+    if (t==='num') return c.caseNum.toLowerCase().includes(q);
+    if (t==='party') return c.plaintiff.toLowerCase().includes(q) || c.defendant.toLowerCase().includes(q);
+    if (t==='type') return c.type.toLowerCase().includes(q);
+    return JSON.stringify(c).toLowerCase().includes(q);
+  });
+  const tbody = document.querySelector('#cases-table tbody');
+  if (!tbody) return;
+  tbody.innerHTML = filtered.map(c=>`
+    <tr>
+      <td><span style="font-family:'Playfair Display',serif;color:var(--gold2)">${c.caseNum}</span></td>
+      <td>${c.title}</td>
+      <td>${c.type}</td>
+      <td>${c.plaintiff}</td>
+      <td>${c.defendant}</td>
+      <td>${statusBadge(c.status)}</td>
+      <td>${c.filedDate}</td>
+      <td><button class="btn btn-outline btn-sm" onclick="viewCase('${c.id}')">View</button></td>
+    </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--gray);padding:2rem">No cases found matching your query.</td></tr>';
+}
+ 
+// ===== FILE A CASE =====
+function renderFile() {
+  if (state.user.role === 'judge') return `<div class="alert alert-warn">Judges may not file cases directly. Cases are submitted by citizens and assigned by the Chief Justice.</div>`;
+  return `
+  <div class="page-title">File a New Case</div>
+  <div class="page-subtitle">Submit a legal complaint to the Supreme Court of the USSR. All filings are reviewed by the Chief Justice.</div>
+  
+  <div class="alert alert-info">Your case will be automatically assigned a case number upon submission. The Chief Justice will review and assign a presiding justice.</div>
+  
+  <div class="card">
+    <div class="card-title">Case Filing Form — Форма подачи иска</div>
+    <div class="grid-2">
+      <div class="form-row">
+        <label>Plaintiff / Complainant Name</label>
+        <input type="text" id="f-plaintiff" value="${state.user.name}" placeholder="Full legal name">
+      </div>
+      <div class="form-row">
+        <label>Defendant / Respondent Name</label>
+        <input type="text" id="f-defendant" placeholder="Name of opposing party or entity">
+      </div>
+      <div class="form-row">
+        <label>Case Type</label>
+        <select id="f-type">
+          <option>Civil</option>
+          <option>Criminal</option>
+          <option>Labour</option>
+          <option>Administrative</option>
+          <option>Property</option>
+          <option>Constitutional</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Case Title</label>
+        <input type="text" id="f-title" placeholder="Brief descriptive title of the matter">
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Description of Complaint</label>
+      <textarea id="f-desc" style="min-height:120px" placeholder="Provide a detailed description of your legal complaint, the facts of the matter, and the relief sought..."></textarea>
+    </div>
+    <div class="form-row">
+      <label>Supporting Legal Basis (Articles / Decrees)</label>
+      <input type="text" id="f-legal" placeholder="e.g. Soviet Civil Code Article 45, Decree 1953-12...">
+    </div>
+    <div style="margin-top:0.5rem;padding:0.75rem;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15);font-size:0.8rem;color:var(--gray);margin-bottom:1.25rem">
+      ⚠ By submitting this form, you declare that all information provided is truthful and accurate to the best of your knowledge, in accordance with Soviet law. False declarations are punishable under the Criminal Code.
+    </div>
+    <button class="btn btn-primary" onclick="submitCase()">Submit Case to the Court — Подать иск</button>
+    <div id="file-success" style="display:none" class="alert alert-success" style="margin-top:1rem"></div>
+  </div>`;
+}
+ 
+function submitCase() {
+  const plaintiff = document.getElementById('f-plaintiff').value.trim();
+  const defendant = document.getElementById('f-defendant').value.trim();
+  const type = document.getElementById('f-type').value;
+  const title = document.getElementById('f-title').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  if (!plaintiff||!defendant||!title||!desc) { alert('Please fill in all required fields.'); return; }
+  const caseNum = 'USSR-1953-00' + (state.nextCaseNum < 10 ? '0' : '') + state.nextCaseNum;
+  state.nextCaseNum++;
+  const newCase = {
+    id: 'case-' + Date.now(), caseNum, title, type, plaintiff, defendant,
+    filedBy: state.userId, filedDate: '1953-10-01', status: 'pending',
+    assignedTo: null, description: desc, verdict: null, verdictDate: null, verdictBy: null,
+    timeline: [{ date:'1953-10-01', event:'Case filed by ' + plaintiff }]
+  };
+  state.cases.push(newCase);
+  const s = document.getElementById('file-success');
+  s.style.display = 'block';
+  s.innerHTML = `✔ Case submitted successfully! Your case number is <strong>${caseNum}</strong>. The Chief Justice will review and assign a presiding justice. Track your case under "My Cases".`;
+  ['f-plaintiff','f-defendant','f-title','f-desc','f-legal'].forEach(id=>{ const el=document.getElementById(id); if(el)el.value=''; });
+}
+ 
+// ===== JUDGMENTS =====
+function renderJudgments() {
+  const judged = state.cases.filter(c=>c.verdict);
+  const rows = judged.map(c=>`
+    <div class="result-card">
+      <div class="flex-between">
+        <h4>${c.title}</h4>
+        ${statusBadge(c.status)}
+      </div>
+      <div class="meta" style="margin:0.5rem 0">
+        <span>📋 ${c.caseNum}</span>
+        <span>📅 Verdict: ${c.verdictDate}</span>
+        <span>⚖ Justice: ${judgeName(c.verdictBy)}</span>
+        <span>🏷 ${c.type}</span>
+      </div>
+      <p style="font-size:0.85rem;color:var(--cream2);line-height:1.6;margin:0.75rem 0">${c.verdict}</p>
+      <button class="btn btn-outline btn-sm" onclick="alert('📄 Judgment PDF for ${c.caseNum} would be generated here in a production system.')">📄 Download PDF</button>
+      <button class="btn btn-outline btn-sm" onclick="viewCase('${c.id}')" style="margin-left:0.5rem">View Full Case</button>
+    </div>`).join('') || '<div class="alert alert-info">No judgments have been issued yet.</div>';
+  
+  return `
+  <div class="page-title">Published Judgments</div>
+  <div class="page-subtitle">Official rulings and verdicts of the Supreme Court of the USSR</div>
+  <div class="alert alert-warn">All judgments are final and binding under Soviet law. Appeals must be submitted within 30 days of verdict issuance.</div>
+  ${rows}`;
+}
+ 
+// ===== NOTICES =====
+function renderNotices() {
+  const rows = state.notices.map(n=>`
+    <div class="notice-item">
+      <div class="notice-date">${n.date}</div>
+      <div class="notice-text">${n.text}${n.urgent?'<span class="notice-badge">URGENT</span>':''}</div>
+    </div>`).join('');
+  
+  let addForm = '';
+  if (state.user.role === 'chief_justice') {
+    addForm = `
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-title">⚙ Post New Court Notice (Chief Justice Only)</div>
+      <div class="form-row"><label>Notice Text</label><textarea id="n-text" placeholder="Enter notice text..."></textarea></div>
+      <div class="form-row"><label><input type="checkbox" id="n-urgent" style="width:auto;margin-right:0.5rem"> Mark as Urgent</label></div>
+      <button class="btn btn-primary" onclick="postNotice()">Post Notice</button>
+    </div>`;
+  }
+  
+  return `
+  <div class="page-title">Court Notices & Announcements</div>
+  <div class="page-subtitle">Official notices from the Chancellery of the Supreme Court of the USSR</div>
+  <div class="card">${rows}</div>
+  ${addForm}`;
+}
+ 
+function postNotice() {
+  const text = document.getElementById('n-text').value.trim();
+  if (!text) return;
+  const urgent = document.getElementById('n-urgent').checked;
+  state.notices.unshift({ date:'1953-10-01', text, urgent });
+  showPage('notices', null);
+}
+ 
+// ===== JUDGES DIRECTORY =====
+function renderJudges() {
+  const judges = Object.entries(USERS).filter(([,u])=>u.role==='judge'||u.role==='chief_justice');
+  const cards = judges.map(([id,u])=>`
+    <div class="card" style="border-top-color:${u.role==='chief_justice'?'var(--red2)':'var(--gold)'}">
+      <div style="text-align:center;margin-bottom:1rem">
+        <div style="width:60px;height:60px;border-radius:50%;background:rgba(201,168,76,0.15);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold2)">
+          ${u.name.split(' ').map(n=>n[0]).join('')}
+        </div>
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream)">${u.name}</div>
+        <div style="font-size:0.72rem;color:var(--gold);letter-spacing:0.08em;margin-top:0.25rem">${u.title}</div>
+        ${u.specialization?`<div style="font-size:0.72rem;color:var(--gray);margin-top:0.25rem">${u.specialization}</div>`:''}
+      </div>
+      <div style="font-size:0.75rem;color:var(--gray);text-align:center">
+        Cases handled: <strong style="color:var(--cream2)">${state.cases.filter(c=>c.assignedTo===id||c.verdictBy===id).length}</strong>
+      </div>
+    </div>`).join('');
+  
+  return `
+  <div class="page-title">Judges Directory</div>
+  <div class="page-subtitle">Members of the Supreme Court of the USSR</div>
+  <div class="grid-4">${cards}</div>`;
+}
+ 
+// ===== CHIEF JUSTICE PANEL =====
+function renderCJPanel() {
+  if (state.user.role !== 'chief_justice') return `<div class="alert alert-danger">Access denied.</div>`;
+  
+  const pendingCases = state.cases.filter(c=>!c.assignedTo);
+  const allCases = state.cases;
+  const judges = Object.entries(USERS).filter(([,u])=>u.role==='judge');
+  const judgeOptions = judges.map(([id,u])=>`<option value="${id}">${u.name}</option>`).join('');
+  
+  const pendingRows = pendingCases.map(c=>`
+    <tr>
+      <td><span style="font-family:'Playfair Display',serif;color:var(--gold2)">${c.caseNum}</span></td>
+      <td>${c.title}</td>
+      <td>${c.type}</td>
+      <td>${c.filedDate}</td>
+      <td>
+        <select id="assign-${c.id}" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.3);color:var(--cream);padding:0.3rem 0.5rem;font-size:0.8rem;outline:none">
+          <option value="">— Select Judge —</option>
+          ${judgeOptions}
+        </select>
+      </td>
+      <td><button class="btn btn-primary btn-sm" onclick="assignCase('${c.id}')">Assign</button></td>
+    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--gray);padding:1.5rem">No pending unassigned cases.</td></tr>';
+ 
+  const allRows = allCases.map(c=>`
+    <tr>
+      <td><span style="font-family:'Playfair Display',serif;color:var(--gold2)">${c.caseNum}</span></td>
+      <td>${c.title}</td>
+      <td>${statusBadge(c.status)}</td>
+      <td>${judgeName(c.assignedTo)}</td>
+      <td>
+        <select id="status-${c.id}" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.3);color:var(--cream);padding:0.3rem 0.5rem;font-size:0.8rem;outline:none">
+          <option value="pending" ${c.status==='pending'?'selected':''}>Pending</option>
+          <option value="active" ${c.status==='active'?'selected':''}>Active</option>
+          <option value="verdict" ${c.status==='verdict'?'selected':''}>Verdict Issued</option>
+          <option value="closed" ${c.status==='closed'?'selected':''}>Closed</option>
+        </select>
+      </td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="updateStatus('${c.id}')">Update</button>
+        <button class="btn btn-outline btn-sm" style="margin-left:4px" onclick="viewCase('${c.id}')">View</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="deleteCase('${c.id}')">Del</button>
+      </td>
+    </tr>`).join('');
+ 
+  return `
+  <div class="page-title">Chief Justice Control Panel</div>
+  <div class="page-subtitle">Full administrative access — Comrade Chief Justice Nikolai Volkov</div>
+  
+  <div class="grid-4" style="margin-bottom:2rem">
+    <div class="stat-card"><div class="stat-num">${state.cases.length}</div><div class="stat-label">Total Cases</div></div>
+    <div class="stat-card"><div class="stat-num">${pendingCases.length}</div><div class="stat-label">Awaiting Assignment</div></div>
+    <div class="stat-card"><div class="stat-num">${state.cases.filter(c=>c.status==='active').length}</div><div class="stat-label">Active Cases</div></div>
+    <div class="stat-card"><div class="stat-num">${state.cases.filter(c=>c.verdict).length}</div><div class="stat-label">Verdicts Issued</div></div>
+  </div>
+  
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab4('tab-assign','tab-all','tab-edit','tab-judges',this)">Assign Cases</div>
+    <div class="tab" onclick="switchTab4('tab-all','tab-assign','tab-edit','tab-judges',this)">Manage All Cases</div>
+    <div class="tab" onclick="switchTab4('tab-judges','tab-assign','tab-all','tab-edit',this)">⚖ Manage Judges</div>
+    <div class="tab" onclick="switchTab4('tab-edit','tab-assign','tab-all','tab-judges',this)">Court Settings</div>
+  </div>
+  
+  <div id="tab-assign">
+    <div class="card">
+      <div class="card-title">📋 Unassigned Cases — Awaiting Chief Justice Action</div>
+      <table class="data-table">
+        <thead><tr><th>Case No.</th><th>Title</th><th>Type</th><th>Filed</th><th>Assign To</th><th>Action</th></tr></thead>
+        <tbody>${pendingRows}</tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div id="tab-all" style="display:none">
+    <div class="card">
+      <div class="card-title">📂 Full Case Registry — Chief Justice Overview</div>
+      <table class="data-table">
+        <thead><tr><th>Case No.</th><th>Title</th><th>Status</th><th>Judge</th><th>Change Status</th><th>Actions</th></tr></thead>
+        <tbody>${allRows}</tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div id="tab-edit" style="display:none">
+    <div class="card">
+      <div class="card-title">⚙ Court Settings — Editable by Chief Justice Only</div>
+      <div class="grid-2">
+        <div class="form-row">
+          <label>Court Name (Display)</label>
+          <input type="text" id="setting-name" value="Supreme Court of the USSR">
+        </div>
+        <div class="form-row">
+          <label>Chief Justice Name</label>
+          <input type="text" id="setting-cj" value="Nikolai Volkov">
+        </div>
+        <div class="form-row">
+          <label>Court Session Status</label>
+          <select id="setting-session">
+            <option>In Session</option>
+            <option>Recessed</option>
+            <option>Emergency Session</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Next Case Number Prefix</label>
+          <input type="text" id="setting-prefix" value="USSR-1953">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Official Court Announcement (Homepage)</label>
+        <textarea id="setting-announcement" style="min-height:80px">The Supreme Court of the USSR is currently in full session. All cases are being actively processed.</textarea>
+      </div>
+      <button class="btn btn-primary" onclick="alert('Settings saved successfully. Changes take effect immediately.')">Save Court Settings</button>
+    </div>
+    
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-title">👤 Manage Judge Assignments</div>
+      <table class="data-table">
+        <thead><tr><th>Judge</th><th>Specialization</th><th>Cases Assigned</th><th>Verdicts Issued</th></tr></thead>
+        <tbody>
+          ${Object.entries(USERS).filter(([,u])=>u.role==='judge').map(([id,u])=>`
+          <tr>
+            <td><strong style="color:var(--cream2)">${u.name}</strong></td>
+            <td style="color:var(--gray)">${u.specialization||'—'}</td>
+            <td>${state.cases.filter(c=>c.assignedTo===id).length}</td>
+            <td>${state.cases.filter(c=>c.verdictBy===id).length}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+ 
+  <div id="tab-judges" style="display:none">
+    <div class="card">
+      <div class="card-title">⚖ Add New Judge</div>
+      <div class="grid-2">
+        <div class="form-row"><label>Full Name</label><input type="text" id="nj-name" placeholder="Justice full name"></div>
+        <div class="form-row"><label>Chosen User ID</label><input type="text" id="nj-id" placeholder="e.g. jg004"></div>
+        <div class="form-row"><label>Password</label><input type="password" id="nj-pw" placeholder="Set their login password"></div>
+        <div class="form-row"><label>Specialization</label><input type="text" id="nj-spec" placeholder="e.g. Criminal Law"></div>
+      </div>
+      <button class="btn btn-primary" onclick="addJudge()">+ Add Judge to Registry</button>
+      <div id="nj-msg" style="display:none;margin-top:0.75rem"></div>
+    </div>
+ 
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-title">✏ Edit Existing Judges</div>
+      <table class="data-table" id="judge-edit-table">
+        <thead><tr><th>Name</th><th>User ID</th><th>Specialization</th><th>Password</th><th>Actions</th></tr></thead>
+        <tbody id="judge-edit-body">
+          ${Object.entries(USERS).filter(([,u])=>u.role==='judge').map(([jid,u])=>`
+          <tr id="jrow-${jid}">
+            <td><input type="text" id="je-name-${jid}" value="${u.name}" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);color:var(--cream);padding:0.3rem 0.6rem;width:100%;font-size:0.85rem;outline:none"></td>
+            <td><span style="color:var(--gold2);font-size:0.82rem">${jid}</span></td>
+            <td><input type="text" id="je-spec-${jid}" value="${u.specialization||''}" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);color:var(--cream);padding:0.3rem 0.6rem;width:100%;font-size:0.85rem;outline:none"></td>
+            <td><input type="password" id="je-pw-${jid}" placeholder="New password (leave blank to keep)" style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);color:var(--cream);padding:0.3rem 0.6rem;width:130px;font-size:0.85rem;outline:none"></td>
+            <td>
+              <button class="btn btn-primary btn-sm" onclick="saveJudge('${jid}')">Save</button>
+              <button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="removeJudge('${jid}')">Remove</button>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+ 
+function addJudge() {
+  const name = document.getElementById('nj-name').value.trim();
+  const id   = document.getElementById('nj-id').value.trim();
+  const pw   = document.getElementById('nj-pw').value.trim();
+  const spec = document.getElementById('nj-spec').value.trim();
+  const msg  = document.getElementById('nj-msg');
+  if (!name||!id||!pw) { msg.className='alert alert-danger'; msg.style.display='block'; msg.textContent='⚠ Name, User ID and Password are required.'; return; }
+  if (USERS[id]) { msg.className='alert alert-danger'; msg.style.display='block'; msg.textContent='⚠ That User ID already exists.'; return; }
+  USERS[id] = { pw, name, role:'judge', title:'Associate Justice', specialization:spec||'General' };
+  msg.className='alert alert-success'; msg.style.display='block';
+  msg.textContent=`✔ Justice ${name} added with ID "${id}". They may now log in.`;
+  ['nj-name','nj-id','nj-pw','nj-spec'].forEach(i=>{ const el=document.getElementById(i); if(el) el.value=''; });
+}
+ 
+function saveJudge(jid) {
+  const u = USERS[jid];
+  if (!u) return;
+  const name = document.getElementById('je-name-'+jid).value.trim();
+  const spec = document.getElementById('je-spec-'+jid).value.trim();
+  const pw   = document.getElementById('je-pw-'+jid).value.trim();
+  if (!name) { alert('Name cannot be empty.'); return; }
+  u.name = name;
+  u.specialization = spec;
+  if (pw) u.pw = pw;
+  alert(`✔ Judge "${name}" (${jid}) updated successfully.`);
+}
+ 
+function removeJudge(jid) {
+  const u = USERS[jid];
+  if (!confirm(`Remove Justice ${u?u.name:jid} from the registry? Their cases will remain on record.`)) return;
+  delete USERS[jid];
+  const row = document.getElementById('jrow-'+jid);
+  if (row) row.remove();
+}
+ 
+function switchTab4(show, h1, h2, h3, el) {
+  [show,h1,h2,h3].forEach(id=>{ const el2=document.getElementById(id); if(el2) el2.style.display=(id===show?'block':'none'); });
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+// Legacy alias kept for any residual calls
+function switchTab(show,hide1,hide2,el){ switchTab4(show,hide1,hide2,'__none__',el); }
+ 
+function assignCase(caseId) {
+  const judgeId = document.getElementById('assign-'+caseId).value;
+  if (!judgeId) { alert('Please select a judge before assigning.'); return; }
+  const c = state.cases.find(x=>x.id===caseId);
+  if (!c) return;
+  c.assignedTo = judgeId;
+  c.status = 'active';
+  c.timeline.push({ date:'1953-10-01', event:'Assigned to Justice ' + USERS[judgeId].name + ' by Chief Justice Volkov' });
+  alert(`Case ${c.caseNum} has been assigned to ${USERS[judgeId].name}.`);
+  showPage('cj-panel', document.getElementById('nav-cj'));
+}
+ 
+function updateStatus(caseId) {
+  const c = state.cases.find(x=>x.id===caseId);
+  if (!c) return;
+  const newStatus = document.getElementById('status-'+caseId).value;
+  c.status = newStatus;
+  c.timeline.push({ date:'1953-10-01', event:`Status updated to "${newStatus}" by Chief Justice` });
+  alert(`Case ${c.caseNum} status updated to: ${newStatus}`);
+  showPage('cj-panel', document.getElementById('nav-cj'));
+}
+ 
+function deleteCase(caseId) {
+  if (!confirm('Are you sure you want to remove this case from the registry? This action is irreversible.')) return;
+  state.cases = state.cases.filter(c=>c.id!==caseId);
+  showPage('cj-panel', document.getElementById('nav-cj'));
+}
+ 
+// ===== JUDGE PANEL =====
+function renderJudgePanel() {
+  if (state.user.role !== 'judge') return `<div class="alert alert-danger">Access denied.</div>`;
+  const myCases = state.cases.filter(c=>c.assignedTo===state.userId);
+  
+  const rows = myCases.map(c=>`
+    <div class="result-card">
+      <div class="flex-between">
+        <h4>${c.title}</h4>
+        ${statusBadge(c.status)}
+      </div>
+      <div class="meta" style="margin:0.5rem 0">
+        <span>📋 ${c.caseNum}</span>
+        <span>🏷 ${c.type}</span>
+        <span>📅 Filed: ${c.filedDate}</span>
+        <span>👤 Plaintiff: ${c.plaintiff}</span>
+      </div>
+      <p style="font-size:0.85rem;color:var(--cream2);line-height:1.6;margin:0.5rem 0">${c.description}</p>
+      ${c.verdict ? `
+        <div class="verdict-box">
+          <h4>✔ Verdict Already Issued</h4>
+          <p>${c.verdict}</p>
+          <p style="font-size:0.78rem;color:var(--gold);margin-top:0.5rem">Issued on ${c.verdictDate}</p>
+        </div>` : `
+        <div style="margin-top:1rem">
+          <div class="form-row"><label>Issue Verdict / Ruling</label>
+          <textarea id="verdict-${c.id}" placeholder="Enter the court's official verdict and reasoning..." style="min-height:100px"></textarea></div>
+          <button class="btn btn-primary btn-sm" onclick="issueVerdict('${c.id}')">⚖ Issue Verdict</button>
+          <button class="btn btn-outline btn-sm" style="margin-left:0.5rem" onclick="viewCase('${c.id}')">View Full Case</button>
+        </div>`}
+    </div>`).join('') || '<div class="alert alert-info">No cases have been assigned to you yet. The Chief Justice will assign cases upon review.</div>';
+  
+  const pendingRegs = state.pendingCitizens.filter(c=>!c.approvedBy);
+  const approvedRegs = state.pendingCitizens.filter(c=>c.approvedBy);
+ 
+  const regRows = pendingRegs.map(c=>`
+    <tr>
+      <td><strong style="color:var(--cream2)">${c.name}</strong></td>
+      <td style="color:var(--gold2)">${c.id}</td>
+      <td style="color:var(--gray);font-size:0.82rem">${c.reason||'—'}</td>
+      <td>${c.submittedOn}</td>
+      <td>
+        <button class="btn btn-primary btn-sm" onclick="approveCitizen('${c.id}')">✔ Approve</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="rejectCitizen('${c.id}')">✕ Reject</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--gray);padding:1.25rem">No pending citizen registrations.</td></tr>';
+ 
+  return `
+  <div class="page-title">Justice Portal — ${state.user.name}</div>
+  <div class="page-subtitle">Manage your assigned cases and approve citizen registrations.</div>
+ 
+  <div class="grid-4" style="margin-bottom:2rem">
+    <div class="stat-card"><div class="stat-num">${myCases.length}</div><div class="stat-label">Assigned Cases</div></div>
+    <div class="stat-card"><div class="stat-num">${myCases.filter(c=>!c.verdict).length}</div><div class="stat-label">Awaiting Verdict</div></div>
+    <div class="stat-card"><div class="stat-num">${myCases.filter(c=>c.verdict).length}</div><div class="stat-label">Verdicts Issued</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:${pendingRegs.length>0?'#e8c96a':'var(--gold2)'}">${pendingRegs.length}</div><div class="stat-label">Pending Approvals</div></div>
+  </div>
+ 
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab2('jp-cases','jp-approvals',this)">⚖ My Cases</div>
+    <div class="tab" onclick="switchTab2('jp-approvals','jp-cases',this)">👤 Citizen Approvals ${pendingRegs.length>0?`<span style="background:var(--red2);color:#fff;font-size:0.65rem;padding:0.1rem 0.45rem;margin-left:0.4rem">${pendingRegs.length}</span>`:''}
+    </div>
+  </div>
+ 
+  <div id="jp-cases">
+    ${rows || '<div class="alert alert-info">No cases have been assigned to you yet.</div>'}
+  </div>
+ 
+  <div id="jp-approvals" style="display:none">
+    <div class="card">
+      <div class="card-title">👤 Pending Citizen Registration Requests</div>
+      <p style="font-size:0.82rem;color:var(--gray);margin-bottom:1rem">Review and approve or reject citizen portal registration applications. Approved citizens can immediately log in.</p>
+      <table class="data-table">
+        <thead><tr><th>Full Name</th><th>Chosen ID</th><th>Reason</th><th>Submitted</th><th>Action</th></tr></thead>
+        <tbody>${regRows}</tbody>
+      </table>
+    </div>
+    ${approvedRegs.length ? `
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-title">✔ Previously Approved Citizens</div>
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>User ID</th><th>Approved By</th></tr></thead>
+        <tbody>${approvedRegs.map(c=>`<tr><td>${c.name}</td><td style="color:var(--gold2)">${c.id}</td><td>${c.approvedBy}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>` : ''}
+  </div>`;
+}
+ 
+function issueVerdict(caseId) {
+  const v = document.getElementById('verdict-'+caseId).value.trim();
+  if (!v) { alert('Please enter the verdict text before issuing.'); return; }
+  const c = state.cases.find(x=>x.id===caseId);
+  if (!c) return;
+  c.verdict = v; c.verdictBy = state.userId; c.verdictDate = '1953-10-01'; c.status = 'verdict';
+  c.timeline.push({ date:'1953-10-01', event:'Verdict issued by Justice ' + state.user.name });
+  alert(`Verdict issued for case ${c.caseNum}. The judgment is now published.`);
+  showPage('judge-panel', document.getElementById('nav-judge'));
+}
+ 
+ 
+function switchTab2(show, hide, el) {
+  document.getElementById(show).style.display='block';
+  document.getElementById(hide).style.display='none';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+ 
+function approveCitizen(citizenId) {
+  const c = state.pendingCitizens.find(x=>x.id===citizenId);
+  if (!c) return;
+  c.approvedBy = state.user.name;
+  // Immediately add to USERS so they can log in
+  USERS[citizenId] = { pw: c.pw, name: c.name, role:'citizen', title:'Citizen of the USSR' };
+  alert(`✔ Citizen "${c.name}" (ID: ${citizenId}) has been approved. They may now log in.`);
+  showPage('judge-panel', document.getElementById('nav-judge'));
+}
+ 
+function rejectCitizen(citizenId) {
+  if (!confirm('Reject and permanently remove this registration request?')) return;
+  state.pendingCitizens = state.pendingCitizens.filter(x=>x.id!==citizenId);
+  showPage('judge-panel', document.getElementById('nav-judge'));
+}
+ 
+// ===== CITIZEN PANEL =====
+function renderCitizenPanel() {
+  if (state.user.role !== 'citizen') return `<div class="alert alert-danger">Access denied.</div>`;
+  const myCases = state.cases.filter(c=>c.filedBy===state.userId);
+  
+  const cards = myCases.map(c=>`
+    <div class="result-card">
+      <div class="flex-between">
+        <h4>${c.title}</h4>
+        ${statusBadge(c.status)}
+      </div>
+      <div class="meta" style="margin:0.5rem 0">
+        <span>📋 ${c.caseNum}</span>
+        <span>🏷 ${c.type}</span>
+        <span>📅 Filed: ${c.filedDate}</span>
+      </div>
+      <p style="font-size:0.85rem;color:var(--cream2);line-height:1.6;margin:0.5rem 0">${c.description}</p>
+      <div style="margin:0.75rem 0">
+        <strong style="font-size:0.78rem;color:var(--gold)">Presiding Justice:</strong>
+        <span style="font-size:0.85rem;color:var(--cream2);margin-left:0.5rem">${c.assignedTo ? judgeName(c.assignedTo) : 'Awaiting Chief Justice assignment'}</span>
+      </div>
+      ${c.verdict ? `
+        <div class="verdict-box">
+          <h4>📜 Verdict — ${c.verdictDate}</h4>
+          <p>${c.verdict}</p>
+          <p style="font-size:0.78rem;color:var(--gold);margin-top:0.5rem">Issued by Justice ${judgeName(c.verdictBy)}</p>
+        </div>` : ''}
+      <div style="margin-top:1rem">
+        <div class="timeline">
+          ${c.timeline.map(t=>`<div class="tl-item"><div class="tl-date">${t.date}</div><div class="tl-text">${t.event}</div></div>`).join('')}
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm" style="margin-top:0.75rem" onclick="viewCase('${c.id}')">Full Case Details</button>
+    </div>`).join('') || `
+    <div class="alert alert-info" style="margin-bottom:1.5rem">You have not filed any cases yet.</div>
+    <button class="btn btn-primary" onclick="showPage('file',document.getElementById('nav-file'))">File Your First Case →</button>`;
+  
+  return `
+  <div class="page-title">My Cases — Citizen ${state.user.name}</div>
+  <div class="page-subtitle">Track all cases you have filed with the Supreme Court of the USSR</div>
+  
+  <div class="grid-3" style="margin-bottom:2rem">
+    <div class="stat-card"><div class="stat-num">${myCases.length}</div><div class="stat-label">Cases Filed</div></div>
+    <div class="stat-card"><div class="stat-num">${myCases.filter(c=>c.status==='active').length}</div><div class="stat-label">In Hearing</div></div>
+    <div class="stat-card"><div class="stat-num">${myCases.filter(c=>c.verdict).length}</div><div class="stat-label">Verdict Received</div></div>
+  </div>
+  ${cards}`;
+}
+ 
+// ===== VIEW CASE MODAL =====
+function viewCase(caseId) {
+  const c = state.cases.find(x=>x.id===caseId);
+  if (!c) return;
+  openModal('Case Details — ' + c.caseNum, `
+    <div class="case-detail-grid">
+      <div>
+        <div class="card-title">${c.title}</div>
+        <div class="meta" style="margin-bottom:1rem;font-size:0.82rem;color:var(--gray)">
+          <span style="margin-right:1rem">📋 ${c.caseNum}</span>
+          <span style="margin-right:1rem">🏷 ${c.type}</span>
+          <span>📅 ${c.filedDate}</span>
+        </div>
+        ${statusBadge(c.status)}
+        <div style="margin-top:1rem">
+          <div style="font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em">Plaintiff</div>
+          <div style="color:var(--cream2);margin-bottom:0.75rem">${c.plaintiff}</div>
+          <div style="font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em">Defendant</div>
+          <div style="color:var(--cream2);margin-bottom:0.75rem">${c.defendant}</div>
+          <div style="font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em">Description</div>
+          <div style="color:var(--cream2);line-height:1.7;font-size:0.88rem;margin-bottom:0.75rem">${c.description}</div>
+          <div style="font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em">Presiding Justice</div>
+          <div style="color:var(--cream2)">${judgeName(c.assignedTo)}</div>
+        </div>
+        ${c.verdict ? `
+          <div class="verdict-box" style="margin-top:1rem">
+            <h4>📜 Official Verdict — ${c.verdictDate}</h4>
+            <p>${c.verdict}</p>
+            <p style="font-size:0.78rem;color:var(--gold);margin-top:0.5rem">Issued by: Justice ${judgeName(c.verdictBy)}</p>
+          </div>` : '<div class="alert alert-warn" style="margin-top:1rem">No verdict has been issued yet for this case.</div>'}
+      </div>
+      <div>
+        <div style="font-family:\'Playfair Display\',serif;color:var(--gold);font-size:0.9rem;margin-bottom:1rem">Case Timeline</div>
+        <div class="timeline">
+          ${c.timeline.map(t=>`<div class="tl-item"><div class="tl-date">${t.date}</div><div class="tl-text">${t.event}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>`);
+}
+ 
+// ===== ABOUT =====
+function renderAbout() {
+  return `
+  <div class="page-title">About the Judiciary</div>
+  <div class="page-subtitle">The Supreme Court of the Union of Soviet Socialist Republics</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">History and Establishment</div>
+      <p style="color:var(--cream2);line-height:1.8;font-size:0.9rem">The Supreme Court of the USSR was established by the Constitution of the Soviet Union and the Law on the Supreme Court of the USSR of 1923. It serves as the highest judicial organ of state power in the USSR, supervising the judicial activities of all courts of the Union.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Jurisdiction</div>
+      <p style="color:var(--cream2);line-height:1.8;font-size:0.9rem">The Supreme Court exercises supervision over the judicial activities of all Union-Republic Supreme Courts, Territorial and Regional Courts, Military Tribunals, transport courts, and all other courts of the USSR in matters of both law and fact.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Composition</div>
+      <p style="color:var(--cream2);line-height:1.8;font-size:0.9rem">The court is composed of a Chief Justice, Associate Justices, and people's assessors, all elected by the Supreme Soviet of the USSR for a term of five years. Decisions are made by simple majority of the judicial collegium.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Mission</div>
+      <p style="color:var(--cream2);line-height:1.8;font-size:0.9rem">To protect the socialist system, the rights and interests of citizens, and the interests of socialist enterprises, institutions and organizations; to ensure strict observance of Soviet laws by all courts; to strengthen the rule of socialist law throughout the USSR.</p>
+    </div>
+  </div>`;
+}
+ 
+// ===== CONTACT =====
+function renderContact() {
+  return `
+  <div class="page-title">Contact the Court</div>
+  <div class="page-subtitle">Official contact information for the Supreme Court of the USSR</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Chancellery Office</div>
+      <table class="data-table">
+        <tr><td style="color:var(--gold);width:140px">Address</td><td>15 Ilyinka Street, Moscow, RSFSR, USSR</td></tr>
+        <tr><td style="color:var(--gold)">Telephone</td><td>+7 (095) 000-0001</td></tr>
+        <tr><td style="color:var(--gold)">Telegram</td><td>VERKHOVNY-SUD-MOSCOW</td></tr>
+        <tr><td style="color:var(--gold)">Reception Hours</td><td>Monday–Friday, 09:00–17:00</td></tr>
+        <tr><td style="color:var(--gold)">Filing Hours</td><td>Monday–Friday, 09:00–16:00</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Departments</div>
+      <table class="data-table">
+        <tr><td style="color:var(--gold)">Civil Collegium</td><td>+7 (095) 000-0010</td></tr>
+        <tr><td style="color:var(--gold)">Criminal Collegium</td><td>+7 (095) 000-0011</td></tr>
+        <tr><td style="color:var(--gold)">Military Collegium</td><td>+7 (095) 000-0012</td></tr>
+        <tr><td style="color:var(--gold)">Public Registry</td><td>+7 (095) 000-0020</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">Send an Official Communication</div>
+    <div class="grid-2">
+      <div class="form-row"><label>Full Name</label><input type="text" value="${state.user.name}"></div>
+      <div class="form-row"><label>Subject</label><input type="text" placeholder="Nature of inquiry"></div>
+    </div>
+    <div class="form-row"><label>Message</label><textarea placeholder="Enter your official communication..."></textarea></div>
+    <button class="btn btn-primary" onclick="alert('Your communication has been received by the Chancellery. A response will be provided within 10 working days.')">Submit Communication</button>
+  </div>`;
+}
+ 
+// ===== MODAL =====
+function openModal(title, body) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+ 
+function bindEvents(page) {
+  // Extra binding if needed
+}
+ 
+// Init date
+document.getElementById('current-date') && (document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}));
+ 
+// Enter key on login
+document.getElementById('login-pw').addEventListener('keyup', e => { if (e.key==='Enter') doLogin(); });
+document.getElementById('login-id').addEventListener('keyup', e => { if (e.key==='Enter') doLogin(); });
+</script>
+</body>
+</html>
